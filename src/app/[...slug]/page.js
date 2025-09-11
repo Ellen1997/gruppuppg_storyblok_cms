@@ -1,22 +1,20 @@
-//Example of a dynamic page ex
-// about-us, blog/post-title, contact-us, etc.
-
 import { getStoryblokApi } from "@/lib/storyblok";
+import { StoryblokStory } from "@storyblok/react/rsc";
 import { notFound } from "next/navigation";
 
 export default async function Page({ params }) {
+  const { slug } = params;
   try {
-    //Array of slug parts ex ['blog', 'post-title']
-    const { slug } = await params;
+
     const data = await fetchData(slug);
-    console.log(data);
-    //TODO: Replace with StoryblokStory component and add a fallback component
-    if(data?.data?.story?.content?.component === "config"){
-      throw new Error("CONFIG_ERROR");
+
+    if (!data?.data?.story) {
+      return notFound();
     }
+
     return (
-      <div>
-        <pre>{JSON.stringify(data, null, 2)}</pre>
+      <div className="page">
+        <StoryblokStory story={data.data.story} />
       </div>
     );
   } catch (error) {
@@ -28,5 +26,6 @@ export async function fetchData(slug) {
   const storyblokApi = getStoryblokApi();
   return await storyblokApi.get(`cdn/stories/${slug.join("/")}`, {
     version: "draft",
+    resolve_relations: "ProductList.Products,LatestProductsList.Products",
   });
 }

@@ -12,6 +12,8 @@ import Header from '@/components/sb/Header';
 import Footer from '@/components/sb/Footer';
 import Config from '@/components/sb/config';
 import ImageBanner from '@/components/sb/ImageBanner';
+import ProductsList from '@/components/sb/ProductsList';
+import Product from '@/components/sb/Product';
 
 export const components = {
     // Add your components here
@@ -25,7 +27,9 @@ export const components = {
     header: Header,
     footer: Footer,
     Config: Config,
-    ImageBanner: ImageBanner
+    ImageBanner: ImageBanner,
+    ProductList: ProductsList,
+    Product: Product,
 
   };
 
