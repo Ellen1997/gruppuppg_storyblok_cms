@@ -1,5 +1,6 @@
 import { storyblokEditable, StoryblokServerComponent } from "@storyblok/react/rsc";
 import { getStoryblokApi } from "@/lib/storyblok";
+import Link from "next/link";
 
 export default async function LatestProductsList({ blok }) {
   const storyblokApi = getStoryblokApi();
@@ -18,7 +19,9 @@ export default async function LatestProductsList({ blok }) {
       {blok.title && <h2 className="text-2xl font-bold mb-4">{blok.title}</h2>}
       <div className="grid gap-6 md:grid-cols-3">
         {latestProducts.map((product) => (
-          <StoryblokServerComponent key={product.id} blok={product.content} />
+            <Link key={product.id} href={`/products/${product.slug}`} className="block">
+          <StoryblokServerComponent blok={product.content} />
+            </Link>
         ))}
       </div>
     </div>
