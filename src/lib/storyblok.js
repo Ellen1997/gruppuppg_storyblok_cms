@@ -15,6 +15,7 @@ import ImageBanner from '@/components/sb/ImageBanner';
 import ProductsList from '@/components/sb/ProductsList';
 import Product from '@/components/sb/Product';
 import LatestProductsList from '@/components/sb/LatestProductsList';
+import ImageWithText from '@/components/sb/ImageWithText';
 
 export const components = {
     // Add your components here
@@ -32,6 +33,7 @@ export const components = {
     ProductList: ProductsList,
     Product: Product,
     LatestProductsList: LatestProductsList,
+    ImageWithText: ImageWithText,
 
   };
 
