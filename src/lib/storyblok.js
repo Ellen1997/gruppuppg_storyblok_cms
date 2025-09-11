@@ -25,7 +25,7 @@ export const components = {
     header: Header,
     footer: Footer,
     Config: Config,
-    imageBanner: ImageBanner
+    ImageBanner: ImageBanner
 
   };
 
