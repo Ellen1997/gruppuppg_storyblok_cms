@@ -16,15 +16,22 @@ export default async function ProductsList({ blok }) {
 
 
   return (
-    <div {...storyblokEditable(blok)} className="products-list grid gap-6 md:grid-cols-3">
-      <div className="grid gap-6 md:grid-cols-3">
-        {allProducts.map((product) => (
-            <Link key={product.id} href={`/products/${product.slug}`} className="block">
-          <StoryblokServerComponent blok={product.content} />
-            </Link>
-        ))}
 
-      </div>
-    </div>
+    <div {...storyblokEditable(blok)} className="products-list grid gap-4">
+  <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-6">
+    {allProducts.map((product) => (
+      <Link
+        key={product.id}
+        href={`/products/${product.slug}`}
+        className="block w-full"
+      >
+        <StoryblokServerComponent
+          blok={product.content}
+          className="w-full h-60 md:h-72 lg:h-80 object-cover"
+        />
+      </Link>
+    ))}
+  </div>
+</div>
   );
 }
