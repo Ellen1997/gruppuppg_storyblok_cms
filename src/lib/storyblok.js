@@ -11,6 +11,7 @@ import SbLink from '@/components/sb/Link';
 import Header from '@/components/sb/Header';
 import Footer from '@/components/sb/Footer';
 import Config from '@/components/sb/config';
+import ImageBanner from '@/components/sb/ImageBanner';
 
 export const components = {
     // Add your components here
@@ -23,7 +24,9 @@ export const components = {
     link: SbLink,
     header: Header,
     footer: Footer,
-    Config: Config
+    Config: Config,
+    imageBanner: ImageBanner
+
   };
 
   /**
