@@ -1,0 +1,26 @@
+import { storyblokEditable, StoryblokServerComponent } from "@storyblok/react/rsc";
+import { getStoryblokApi } from "@/lib/storyblok";
+
+export default async function LatestProductsList({ blok }) {
+  const storyblokApi = getStoryblokApi();
+
+  const { data } = await storyblokApi.get("cdn/stories", {
+    version: "draft",
+    starts_with: "products/",
+    sort_by: "created_at:desc",
+    per_page: 3,
+  });
+
+  const latestProducts = data.stories || [];
+
+  return (
+    <div {...storyblokEditable(blok)} className="latest-products">
+      {blok.title && <h2 className="text-2xl font-bold mb-4">{blok.title}</h2>}
+      <div className="grid gap-6 md:grid-cols-3">
+        {latestProducts.map((product) => (
+          <StoryblokServerComponent key={product.id} blok={product.content} />
+        ))}
+      </div>
+    </div>
+  );
+}

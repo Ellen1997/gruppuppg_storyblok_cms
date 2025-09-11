@@ -22,5 +22,6 @@ export async function fetchData() {
   const storyblokApi = getStoryblokApi();
   return await storyblokApi.get("cdn/stories/home", {
     version: "draft",
+    resolve_relations: "ProductList.Products,LatestProductsList.Products",
   });
 }
