@@ -7,7 +7,7 @@ export default function ImageBanner({ blok }) {
       className="relative w-full rounded-xl overflow-hidden shadow-md"
     >
       <img
-        src={blok.image?.filename || "https://picsum.photos/1200/400"}
+        src={blok.image?.filename || null}
         alt={blok.image?.alt || blok.headline || "Banner image"}
         className="w-full h-64 md:h-96 object-cover"
       />
