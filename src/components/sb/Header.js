@@ -24,6 +24,11 @@ export default function Header({ blok }) {
             </span>
           )}
 
+          {blok.search_bar && (
+            <div className="flex-1 mx-4">
+              {blok.search_bar}
+            </div> )}
+
         {blok.cta_buttons && (
           <nav className="flex space-x-4">
             {blok.cta_buttons.map((button) => (
