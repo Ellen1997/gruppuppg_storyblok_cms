@@ -10,7 +10,7 @@ export default function Product({ blok }) {
         <img
           src={imageSrc}
           alt={blok.image?.alt || blok.title || "Product image"}
-          className="w-full h-48 object-cover mb-2"
+          className="w-full h-80 object-cover mb-2"
         />
       )}
       <h2 className="text-xl font-bold">{blok.title}</h2>
