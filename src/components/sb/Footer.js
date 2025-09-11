@@ -9,16 +9,15 @@ export default function Footer({ blok }) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
 
-        {blok.footer_text}
-
-        {blok.nav_items && (
-          <nav className="flex space-x-4">
-            {blok.nav_items.map((item) => {
-              const Component = components[item.component];
-              return Component ? <Component blok={item} key={item._uid} /> : null;
-            })}
-          </nav>
-        )}
+         {blok.footer_text && (
+            <span className="text-xl font-semibold text-gray-900">
+              {blok.footer_text}
+            </span> )}
+          {blok.footer_textarea && (
+            <div className="flex-1 mx-4 text-gray-700">
+              {blok.footer_textarea}
+            </div> )}
+        
       </div>
     </footer>
   );
